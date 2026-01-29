@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lakeview JavaScript Tests</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #111; color: #eee; }
+        .test-pass { color: #00ff00; margin: 5px 0; }
+        .test-fail { color: #ff4444; margin: 5px 0; }
+        .group { margin-top: 20px; font-size: 20px; }
+    </style>
+</head>
+
+<body>
+<h1>Simple JavaScript Test Suite</h1>
+<div id="results"></div>
+
+<script>
+// ------------------------------
+// SIMPLE TEST FRAMEWORK
+// ------------------------------
+function output(html) {
+    document.getElementById("results").innerHTML += html;
+}
+
+function group(name) {
+    output(`<div class="group">${name}</div>`);
+}
+
+function test(name, fn) {
+    try {
+        fn();
+        output(`<div class="test-pass">✔ ${name}</div>`);
+    } catch (e) {
+        output(`<div class="test-fail">✘ ${name}<br><small>${e.message}</small></div>`);
+    }
+}
+
+function assert(cond, msg) {
+    if (!cond) throw new Error(msg);
+}
+</script>
+
+<!-- LOAD TEST JS FILES (MUST MATCH FOLDER NAMES EXACTLY) -->
+<script src="/js/test/test.global.js"></script>
+<script src="/js/test/core.test.js"></script>
+<script src="/js/test/test.district.js"></script>
+<script src="/js/test/test.pickup.js"></script>
+<script src="/js/test/test.routes.js"></script>
+<script src="/js/test/test.schools.js"></script>
+<script src="/js/test/test.schools.js"></script>
+<script src="/js/test/test.ui.js"></script>
+
+<script>
+// ------------------------------
+// TEST CASES
+// ------------------------------
+
+group("globals.test.js");
+test("BUS_CAPACITY should be 50", () => {
+    assert(BUS_CAPACITY === 50, "BUS_CAPACITY was " + BUS_CAPACITY);
+});
+test("selectedPoints should be an array", () => {
+    assert(Array.isArray(selectedPoints), "selectedPoints is not an array");
+});
+
+group("core.test.js");
+test("pickupMarkersVisible is boolean", () => {
+    assert(typeof pickupMarkersVisible === "boolean", "pickupMarkersVisible not boolean");
+});
+
+group("districts.test.js");
+test("addDistrictSegment increments counter", () => {
+    addDistrictSegment(1, "Test");
+    assert(districtSegmentCounter === 1, "district counter incorrect");
+});
+
+group("pickups.test.js");
+test("addPickup pushes row", () => {
+    addPickup({ id: 1 });
+    assert(pickupRows.length === 1, "pickupRows length incorrect");
+});
+
+group("routes.test.js");
+test("MAX_SAVED_ROUTES > 0", () => {
+    assert(MAX_SAVED_ROUTES > 0, "MAX_SAVED_ROUTES invalid");
+});
+
+group("schools.test.js");
+test("clearAllSchoolMarkers clears data", () => {
+    schoolMarkers.push("A");
+    clearAllSchoolMarkers();
+    assert(schoolMarkers.length === 0, "schoolMarkers not cleared");
+});
+
+group("segments.test.js");
+test("buildSegmentPopupHtml returns string", () => {
+    let html = buildSegmentPopupHtml({ name: "Seg" });
+    assert(typeof html === "string", "Popup HTML is not a string");
+});
+
+group("ui.test.js");
+test("buildFeatureButtons returns array", () => {
+    let arr = buildFeatureButtons();
+    assert(Array.isArray(arr), "buildFeatureButtons did not return an array");
+});
+</script>
+
+</body>
+</html>

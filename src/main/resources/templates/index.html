@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OSM / Leaflet App</title>
+
+  <!-- Leaflet core -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Leaflet Routing Machine -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.css" />
+  <script src="https://unpkg.com/leaflet-routing-machine@3.2.12/dist/leaflet-routing-machine.js"></script>
+
+  <!-- Leaflet.draw -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+  <!-- SheetJS (Excel) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- Turf.js (buffer/bbox, etc.) -->
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-polylinedecorator/1.1.0/leaflet.polylineDecorator.min.js"></script>
+
+
+
+  <style>
+    html, body { height: 100%; margin: 0; }
+    #map { height: 100vh; }
+  </style>
+</head>
+<body>
+  <noscript>This app requires JavaScript.</noscript>
+  <div id="map"></div>
+
+  <!-- local scripts in order -->
+  <script src="/js/globals.js?v=4"></script>
+  <script src="/js/core.js?v=1"></script>
+  <script src="/js/ui.js"></script>
+
+  <script src="/js/districts.js?v=1"></script>
+  <script src="/js/segments.js?v=3"></script>
+  <script src="/js/schools.js?v=4"></script>
+  <script src="/js/pickups.js?v=14"></script>
+  <script src="/js/routes.js?v=24"></script>
+  
+ 
+</body>
+</html>
+<!-- References: ChatGPT, https://leafletjs.com/, https://www.liedman.net/leaflet-routing-machine/, https://github.com/Leaflet/Leaflet.draw, https://docs.sheetjs.com/docs/, https://turfjs.org/, https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script, https://developer.mozilla.org/en-US/docs/Web/CSS -->
